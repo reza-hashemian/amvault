@@ -73,6 +73,10 @@ The vault lives beside the app, not in your home directory:
 Copy this whole directory to a USB stick and it runs from there — app, vault
 and backups together. `data/` is gitignored, so secrets never reach a repo.
 
+On Linux and macOS, a copy can drop execute permissions and break the `.venv`
+folders. If the network tool then fails to open with `Permission denied`, see
+[its troubleshooting section](nettool/README.md#troubleshooting).
+
 ## Install
 
 **Installers** are on the [releases page](https://github.com/reza-hashemian/amvault/releases):

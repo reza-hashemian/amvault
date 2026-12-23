@@ -126,6 +126,31 @@ amvault looks for that binary here, in its `nettool/` folder, then for an
 installed copy; `AMVAULT_NETTOOL` overrides both. Then, in amvault:
 **Network tool** (Ctrl+T).
 
+## Troubleshooting
+
+Both of these can appear after the project folder was copied or moved, for
+example to a USB stick or an NTFS drive. Run the commands in this folder.
+
+**`Permission denied` when opening the tool from amvault** (Linux, macOS). The
+binary is there but lost its execute permission. Restore it:
+
+```bash
+chmod +x src-tauri/target/release/nettool
+```
+
+An installed copy does not get around this: amvault picks the binary in this
+folder first. Delete that binary, or point `AMVAULT_NETTOOL` at the installed
+one, to use the installed copy instead.
+
+**The tool opens, but SSH monitoring does not work.** A `.venv` does not
+survive being moved: if its `python` is missing, the engine falls back to
+amvault's own Python, which has no SSH library. Rebuild it:
+
+```bash
+python3 -m venv --clear .venv
+./.venv/bin/python -m pip install -r requirements.txt
+```
+
 ## What it stores
 
 In `~/.local/share/nettool` (`%LOCALAPPDATA%\nettool` on Windows):
